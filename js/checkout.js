@@ -160,7 +160,7 @@
       const path = getProductImage(product, selection.color);
       if (path) {
         const image = document.createElement('img');
-        image.alt = product.name + ' in ' + selection.color;
+        image.alt = getProductImageAlt(product, selection.color);
         image.addEventListener('load', () => photo.replaceChildren(image));
         image.src = path;
       }

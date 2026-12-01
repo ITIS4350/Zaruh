@@ -364,5 +364,10 @@ const products = [
 ];
 
 function getProductImage(product, color = product.colors[0]) {
-  return product.colorImages?.[color] ?? (color === product.colors[0] ? product.image : '');
+  return product.colorImages?.[color] || product.image;
+}
+
+function getProductImageAlt(product, color = product.colors[0]) {
+  const picturedColor = product.colorImages?.[color] ? color : product.colors[0];
+  return product.name + ' in ' + picturedColor;
 }

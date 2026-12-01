@@ -28,7 +28,7 @@ function createBagItem(product, selection) {
 
   const image = card.querySelector('.product-image');
   const placeholder = card.querySelector('.product-image-placeholder');
-  image.alt = product.name + ' in ' + selection.color.toLowerCase();
+  image.alt = getProductImageAlt(product, selection.color);
   image.height = Math.round(product.imageHeight);
   image.addEventListener('load', () => {
     image.hidden = false;

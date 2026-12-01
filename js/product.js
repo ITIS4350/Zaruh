@@ -47,14 +47,14 @@
   }
 
   function renderGallery() {
-    showImage(photo, getProductImage(product, color), product.name + ' in ' + color);
+    showImage(photo, getProductImage(product, color), getProductImageAlt(product, color));
     thumbnails.replaceChildren();
     const galleryImages = [getProductImage(product, color), ...(product.thumbnails || []).filter(Boolean)];
     galleryImages.forEach((source, index) => {
      // in the future more images would be nice for the other colours it woudl be easy to just recolor the image with a photo editor or somthing. 
       // the alt text is a bit long but it is better for accessibility and screen readers.
       const label = index === 0 ? 'main photo' : ['side view', 'back view', 'detail view'][index - 1] || 'additional photo ' + index;
-      const alt = index === 0 ? product.name + ' in ' + color + ', ' + label : product.name + ', ' + label;
+      const alt = index === 0 ? getProductImageAlt(product, color) + ', ' + label : product.name + ', ' + label;
       // the slot is a button if there is a source image, otherwise it is just a div with text.
       // or basically no image it uniteractable but with a image it is a button that will show the image in the main photo area.
       const slot = document.createElement(source ? 'button' : 'div');
